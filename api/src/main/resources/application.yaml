@@ -1,3 +1,32 @@
 spring:
   application:
     name: api
+  # 1. Conexión a Base de Datos (PostgreSQL)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quickticket
+    username: user
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  # 2. Migraciones con Liquibase
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yml # Ruta al archivo maestro
+    enabled: true
+    # ddl-auto debe ser 'none' para que Liquibase controle el esquema
+  jpa:
+    hibernate:
+      ddl-auto: none
+
+  # 3. Caché y Datos con Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0 # Índice de la base de datos Redis
+
+# 4. Configuración de MyBatis
+mybatis:
+  mapper-locations: classpath:mapper/*.xml # Ubicación de tus archivos XML de mapeo
+  type-aliases-package: sv.com.quickticket.api # Paquete de tus entidades para evitar rutas largas en XML
+  configuration:
+    map-underscore-to-camel-case: true # Convierte snake_case de DB a camelCase de Java
