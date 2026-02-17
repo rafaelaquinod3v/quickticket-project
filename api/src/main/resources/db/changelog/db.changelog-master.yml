@@ -1,2 +1,14 @@
 databaseChangeLog:
+  - property:
+      name: uuid_type
+      value: UUID
 
+  # 1. Infraestructura y Seguridad (Base de todo)
+  - include:
+      file: db/changelog/000-setup-extensions.sql
+  - include:
+      file: db/changelog/001-security-rbac.sql
+
+  # 2. Definición de Eventos y Recintos
+  - include:
+      file: db/changelog/002-events-core.sql

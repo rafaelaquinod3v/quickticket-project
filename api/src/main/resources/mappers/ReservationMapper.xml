@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="sv.com.quickticket.api.booking.ReservationMapper">
+
+    <!-- Mapeo de la entidad Reservation con soporte para CamelCase -->
+    <resultMap id="ReservationResultMap" type="sv.com.quickticket.api.booking.Reservation">
+        <id property="id" column="id" javaType="java.util.UUID"  />
+        <result property="showTimeId" column="show_time_id" javaType="java.util.UUID"  />
+        <result property="seatId" column="seat_id" javaType="java.util.UUID"  />
+        <result property="ticketTypeId" column="ticket_type_id" javaType="java.util.UUID"  />
+        <result property="userId" column="user_id" javaType="java.util.UUID"  />
+        <result property="status" column="status" />
+        <result property="expiresAt" column="expires_at" />
+        <result property="createdAt" column="created_at" />
+    </resultMap>
+
+    <!-- Insertar con validación de disponibilidad (Atomicidad) -->
+    <!-- Retorna 1 si se insertó, 0 si el asiento ya estaba bloqueado -->
+    <insert id="insert">
+        INSERT INTO reservations (
+        id, show_time_id, seat_id, ticket_type_id, user_id, status, expires_at
+        )
+        SELECT
+        #{id}, #{showTimeId}, #{seatId}, #{ticketTypeId}, #{userId}, 'LOCKED', #{expiresAt}
+        WHERE NOT EXISTS (
+        SELECT 1 FROM reservations
+        WHERE show_time_id = #{showTimeId}
+        AND seat_id = #{seatId}
+        AND status = 'LOCKED'
+        AND expires_at > NOW()
+        )
+    </insert>
+
+    <!-- Buscar reserva por ID -->
+    <select id="findById" resultMap="ReservationResultMap">
+        SELECT id, show_time_id, seat_id, ticket_type_id, user_id, status, expires_at, created_at
+        FROM reservations
+        WHERE id = #{id}
+    </select>
+
+    <!-- Actualizar estado (Ej: de LOCKED a CONFIRMED tras el pago) -->
+    <update id="updateStatus">
+        UPDATE reservations
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <!-- Liberar reservas expiradas (Crucial para el Worker de limpieza) -->
+    <update id="releaseExpiredReservations">
+        UPDATE reservations
+        SET status = 'RELEASED'
+        WHERE status = 'LOCKED'
+        AND expires_at &lt; NOW()
+    </update>
+
+    <!-- Consultar disponibilidad de asientos para un show específico -->
+    <select id="findLockedSeatIdsByShowTime" resultType="java.util.UUID">
+        SELECT seat_id
+        FROM reservations
+        WHERE show_time_id = #{showTimeId}
+        AND status = 'LOCKED'
+        AND expires_at > NOW()
+    </select>
+
+</mapper>

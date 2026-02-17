@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="sv.com.quickticket.api.booking.BookingMapper">
+
+    <resultMap id="BookingResultMap" type="sv.com.quickticket.api.booking.Booking">
+        <id property="id" column="id" javaType="java.util.UUID" />
+        <result property="userId" column="user_id" javaType="java.util.UUID"  />
+        <result property="totalAmount" column="total_amount" />
+        <result property="currency" column="currency" />
+        <result property="status" column="status" />
+        <result property="expirationTimer" column="expiration_timer" />
+        <result property="createdAt" column="created_at" />
+
+        <collection property="items" ofType="sv.com.quickticket.api.booking.BookingItem">
+            <id property="id" column="item_id" javaType="java.util.UUID"  />
+            <result property="bookingId" column="b_id" javaType="java.util.UUID"  />
+            <result property="reservationId" column="reservation_id" javaType="java.util.UUID"  />
+            <result property="unitPrice" column="unit_price" />
+            <result property="subtotal" column="subtotal" />
+        </collection>
+    </resultMap>
+
+    <!-- Insertar Booking -->
+    <insert id="insertBooking">
+        INSERT INTO bookings (id, user_id, total_amount, currency, status, expiration_timer)
+        VALUES (#{id}, #{userId}, #{totalAmount}, #{currency}, #{status}, #{expirationTimer})
+    </insert>
+
+    <!-- Consulta con Join o Subconsulta para el Agregado -->
+<!--    <select id="findById" resultMap="BookingResultMap">
+        SELECT * FROM bookings WHERE id = #{id}
+    </select>-->
+    <select id="findFullBookingById" resultMap="BookingResultMap">
+        b.id          AS id,
+        b.user_id     AS user_id,
+        b.total_amount AS total_amount,
+        b.currency    AS currency,
+        b.status      AS status,
+        b.expiration_timer AS expiration_timer,
+        b.created_at  AS created_at,
+        i.id          AS item_id,
+        i.booking_id  AS b_id,
+        i.reservation_id AS reservation_id,
+        i.unit_price  AS unit_price,
+        i.subtotal    AS subtotal
+        FROM bookings b
+        LEFT JOIN booking_items i ON b.id = i.booking_id
+        WHERE b.id = #{id}
+    </select>
+
+</mapper>

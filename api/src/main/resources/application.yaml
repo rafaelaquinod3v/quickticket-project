@@ -26,7 +26,15 @@ spring:
 
 # 4. Configuración de MyBatis
 mybatis:
-  mapper-locations: classpath:mapper/*.xml # Ubicación de tus archivos XML de mapeo
+  mapper-locations: classpath:mappers/*.xml # Ubicación de tus archivos XML de mapeo
   type-aliases-package: sv.com.quickticket.api # Paquete de tus entidades para evitar rutas largas en XML
+  type-handlers-package: sv.com.quickticket.api.config
   configuration:
     map-underscore-to-camel-case: true # Convierte snake_case de DB a camelCase de Java
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    # Ayuda a identificar el error exacto de parseo en el arranque
+    org.mybatis: DEBUG
+    org.springframework.jdbc: DEBUG
