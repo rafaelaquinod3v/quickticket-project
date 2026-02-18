@@ -35,4 +35,20 @@
         ORDER BY s.row_name, s.seat_number
     </select>
 
+    <select id="findSeatsWithAvailability" resultType="sv.com.quickticket.api.venue.SeatAvailability">
+        SELECT
+        s.id AS seatId,
+        s.row_name AS rowName,
+        s.seat_number AS seatNumber,
+        s.is_blocked AS isBlocked,
+        -- Si existe una reserva activa, isAvailable será false
+        (CASE WHEN r.id IS NULL THEN true ELSE false END) AS isAvailable
+        FROM seats s
+        LEFT JOIN reservations r ON s.id = r.seat_id
+        AND r.show_time_id = #{showTimeId, jdbcType=OTHER}
+        AND r.status IN ('LOCKED', 'CONFIRMED')
+        AND (r.status = 'CONFIRMED' OR r.expires_at > CURRENT_TIMESTAMP)
+        WHERE s.venue_id = #{venueId, jdbcType=OTHER}
+        ORDER BY s.row_name, s.seat_number
+    </select>
 </mapper>

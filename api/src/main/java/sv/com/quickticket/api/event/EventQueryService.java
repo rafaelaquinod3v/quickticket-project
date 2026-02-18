@@ -3,6 +3,7 @@ package sv.com.quickticket.api.event;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -14,5 +15,9 @@ public class EventQueryService {
     public Event getEventDetails(UUID eventId) {
         // Simplemente consulta y devuelve. Sin eventos, sin validaciones complejas.
         return eventMapper.findFullEventById(eventId);
+    }
+
+    public List<EventSummary> getAllActiveEvents() {
+        return eventMapper.findAllActive();
     }
 }

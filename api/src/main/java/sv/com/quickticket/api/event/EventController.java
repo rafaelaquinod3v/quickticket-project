@@ -7,16 +7,22 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/events")
+@RequestMapping("/api/v1/catalog")
 @RequiredArgsConstructor
 public class EventController {
 
     private final EventQueryService eventQueryService;
 
-    @GetMapping("/catalog/{id}")
+    @GetMapping("/events")
+    public ResponseEntity<List<EventSummary>> listEvents() {
+        return ResponseEntity.ok(eventQueryService.getAllActiveEvents());
+    }
+
+    @GetMapping("/events/{id}")
     public ResponseEntity<Event> getEventDetails(@PathVariable UUID id) {
         Event event = eventQueryService.getEventDetails(id);
 

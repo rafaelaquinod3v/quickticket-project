@@ -63,4 +63,15 @@
         WHERE id = #{showTimeId}
         AND available_tickets > 0
     </update>
+
+    <select id="findAllActive" resultType="sv.com.quickticket.api.event.EventSummary">
+        SELECT
+        id,
+        name,
+        category,
+        description
+        FROM events
+        WHERE active = true
+        ORDER BY created_at DESC
+    </select>
 </mapper>

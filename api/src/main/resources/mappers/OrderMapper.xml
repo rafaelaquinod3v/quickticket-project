@@ -14,4 +14,22 @@
         VALUES (#{id, jdbcType=OTHER}, #{orderId, jdbcType=OTHER}, #{reservationId, jdbcType=OTHER}, #{ticketNumber}, #{qrCode})
     </insert>
 
+
+    <select id="findTicketsByUserId" resultType="sv.com.quickticket.api.sales.TicketResponse">
+        SELECT
+        t.id              AS ticketId,
+        e.name            AS eventName,
+        st.start_time     AS eventDate,
+        t.ticket_number   AS ticketNumber,
+        t.qr_code         AS qrCode,
+        o.total_amount    AS price, -- O podrías traer el unit_price de booking_items
+        t.is_validated    AS isValidated
+        FROM tickets t
+        JOIN orders o ON t.order_id = o.id
+        JOIN reservations r ON t.reservation_id = r.id
+        JOIN show_times st ON r.show_time_id = st.id
+        JOIN events e ON st.event_id = e.id
+        WHERE o.user_id = #{userId, jdbcType=OTHER}
+        ORDER BY st.start_time DESC
+    </select>
 </mapper>

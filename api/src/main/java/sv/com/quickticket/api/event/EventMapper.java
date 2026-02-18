@@ -2,6 +2,8 @@ package sv.com.quickticket.api.event;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 import java.util.UUID;
 
 @Mapper
@@ -18,7 +20,7 @@ public interface EventMapper {
     List<ShowTimeDTO> findShowTimesByEvent(@Param("eventId") UUID eventId);*/
 
     Event findFullEventById(@Param("id") UUID id);
-
+    List<EventSummary> findAllActive();
     /**
      * Descuenta un ticket del inventario general de forma atómica.
      * @return 1 si se descontó, 0 si no había tickets (available_tickets > 0 falló).
