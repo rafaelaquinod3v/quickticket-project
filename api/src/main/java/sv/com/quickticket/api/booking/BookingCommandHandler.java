@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import sv.com.quickticket.api.event.EventMapper;
 
+import java.util.List;
 import java.util.UUID;
 import java.time.LocalDateTime;
 
@@ -20,11 +21,11 @@ public class BookingCommandHandler {
 
     @Transactional
     public UUID handle(CreateBookingCommand command) {
-
+        Reservation res = null;
         // 1. Lógica para Asiento Numerado vs General
         if (command.seatId() != null) {
             // Caso Numerado: El Mapper SQL protege contra duplicados (WHERE NOT EXISTS)
-            Reservation res = Reservation.builder()
+            res = Reservation.builder()
                     .id(UUID.randomUUID())
                     .showTimeId(command.showTimeId())
                     .seatId(command.seatId())
@@ -46,21 +47,35 @@ public class BookingCommandHandler {
             }
 
             // Insertar reserva sin asiento
-            reservationMapper.insert(Reservation.builder()
+            res = Reservation.builder()
                     .id(UUID.randomUUID())
                     .showTimeId(command.showTimeId())
                     .ticketTypeId(command.ticketTypeId())
                     .userId(command.userId())
                     .status("LOCKED")
                     .expiresAt(LocalDateTime.now().plusMinutes(10))
-                    .build());
+                    .build();
+            reservationMapper.insert(res);
         }
 
         // 2. Crear la cabecera del Booking (Aggregate Root)
-        Booking booking = Booking.builder()
+        UUID bookingId = UUID.randomUUID();
+        assert res != null;
+        BookingItem item = BookingItem.builder()
                 .id(UUID.randomUUID())
+                .bookingId(bookingId)
+                .reservationId(res.getId()) // El ID de la reserva que acabas de crear
+                .unitPrice(command.price())
+                .subtotal(command.price())
+                .build();
+
+        List<BookingItem> itemList = List.of(item);
+
+        Booking booking = Booking.builder()
+                .id(bookingId)
                 .userId(command.userId())
                 .totalAmount(command.price()) // Aquí podrías re-validar el precio contra la DB
+                .items(itemList)
                 .currency("USD")
                 .status("PENDING_PAYMENT")
                 .expirationTimer(LocalDateTime.now().plusMinutes(10))
@@ -68,10 +83,12 @@ public class BookingCommandHandler {
 
         bookingMapper.insertBooking(booking);
 
+        bookingMapper.insertBookingItems(itemList);
+
         // 3. Publicar Evento para Modulith
         // Esto se guarda en la tabla de eventos y se dispara tras el commit de la transacción
-        eventPublisher.publishEvent(new BookingCreatedEvent(booking.getId(), booking.getUserId()));
+        eventPublisher.publishEvent(new BookingCreatedEvent(bookingId, booking.getUserId()));
 
-        return booking.getId();
+        return bookingId;
     }
 }

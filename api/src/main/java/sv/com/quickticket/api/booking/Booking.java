@@ -17,6 +17,7 @@ import java.util.UUID;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true) // Compara Bookings solo por su ID
 @AggregateRoot
 public class Booking {
+    @EqualsAndHashCode.Include
     private UUID id;
     private UUID userId;
     private BigDecimal totalAmount;

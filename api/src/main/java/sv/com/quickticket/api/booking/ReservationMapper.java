@@ -29,4 +29,6 @@ public interface ReservationMapper {
      * Busca los IDs de asientos bloqueados para un evento específico.
      */
     List<UUID> findLockedSeatIdsByShowTime(@Param("showTimeId") UUID showTimeId);
+
+    void confirmByBookingId(@Param("bookingId") UUID bookingId);
 }

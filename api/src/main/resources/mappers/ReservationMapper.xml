@@ -66,4 +66,14 @@
         AND expires_at > NOW()
     </select>
 
+    <update id="confirmByBookingId">
+        UPDATE reservations
+        SET status = 'CONFIRMED'
+        WHERE id IN (
+        SELECT reservation_id
+        FROM booking_items
+        WHERE booking_id = #{bookingId}
+        ) AND status = 'LOCKED'
+    </update>
+
 </mapper>

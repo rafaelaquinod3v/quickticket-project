@@ -29,6 +29,14 @@
         VALUES (#{id}, #{userId}, #{totalAmount}, #{currency}, #{status}, #{expirationTimer})
     </insert>
 
+    <insert id="insertBookingItems">
+        INSERT INTO booking_items (id, booking_id, reservation_id, unit_price, subtotal)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.id, jdbcType=OTHER}, #{item.bookingId, jdbcType=OTHER}, #{item.reservationId, jdbcType=OTHER}, #{item.unitPrice}, #{item.subtotal})
+        </foreach>
+    </insert>
+
     <update id="cancelExpiredBookings">
         UPDATE bookings
         SET status = 'EXPIRED'
@@ -40,6 +48,7 @@
         SELECT * FROM bookings WHERE id = #{id}
     </select>-->
     <select id="findFullBookingById" resultMap="BookingResultMap">
+        SELECT
         b.id          AS id,
         b.user_id     AS user_id,
         b.total_amount AS total_amount,
@@ -57,4 +66,22 @@
         WHERE b.id = #{id}
     </select>
 
+    <select id="findById">
+        SELECT
+        b.id          AS id,
+        b.user_id     AS user_id,
+        b.total_amount AS total_amount,
+        b.currency    AS currency,
+        b.status      AS status,
+        b.expiration_timer AS expiration_timer,
+        b.created_at  AS created_at
+        FROM bookings b WHERE b.id = #{id}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE bookings
+        SET status = #{status},
+        updated_at = CURRENT_TIMESTAMP
+        WHERE id = #{id, jdbcType=OTHER}
+    </update>
 </mapper>
