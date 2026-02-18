@@ -16,3 +16,16 @@ databaseChangeLog:
   # 3. Permitir multirecinto
   - include:
       file: db/changelog/003-show_times-venue.sql
+
+  - changeSet:
+      id: tag-antes-del-seed
+      author: rafae
+      changes:
+        - tagDatabase:
+            tag: "base_limpia"
+
+  # 4. Carga de Datos (Contenido)
+  - include:
+      file: db/changelog/sql/004-seed-data.sql
+      # Opcional: solo cargar en perfiles de desarrollo o pruebas
+      # context: dev
