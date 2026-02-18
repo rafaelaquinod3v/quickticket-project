@@ -13,4 +13,5 @@ public interface BookingMapper {
     void updateBooking(Booking booking);
     Booking findById(@Param("id") UUID id);
     void updateStatus(@Param("id") UUID id, @Param("status") String status);
+    Integer cancelExpiredBookings();
 }

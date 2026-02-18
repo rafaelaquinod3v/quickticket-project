@@ -29,6 +29,12 @@
         VALUES (#{id}, #{userId}, #{totalAmount}, #{currency}, #{status}, #{expirationTimer})
     </insert>
 
+    <update id="cancelExpiredBookings">
+        UPDATE bookings
+        SET status = 'EXPIRED'
+        WHERE status = 'PENDING_PAYMENT'
+        AND expiration_timer &lt; CURRENT_TIMESTAMP
+    </update>
     <!-- Consulta con Join o Subconsulta para el Agregado -->
 <!--    <select id="findById" resultMap="BookingResultMap">
         SELECT * FROM bookings WHERE id = #{id}

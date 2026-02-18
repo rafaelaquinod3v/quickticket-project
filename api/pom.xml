@@ -87,7 +87,25 @@
 			<groupId>org.springframework.modulith</groupId>
 			<artifactId>spring-modulith-starter-core</artifactId>
 		</dependency>
-
+		<dependency>
+			<groupId>org.springframework.modulith</groupId>
+			<artifactId>spring-modulith-events-api</artifactId>
+		</dependency>
+		<!-- Source: https://mvnrepository.com/artifact/org.springframework.modulith/spring-modulith-events -->
+<!--		<dependency>
+			<groupId>org.springframework.modulith</groupId>
+			<artifactId>spring-modulith-events</artifactId>
+			<version>2.0.2</version>
+			<type>pom</type>
+			<scope>compile</scope>
+		</dependency>-->
+		<!-- Source: https://mvnrepository.com/artifact/org.springframework.modulith/spring-modulith-starter-jdbc -->
+		<dependency>
+			<groupId>org.springframework.modulith</groupId>
+			<artifactId>spring-modulith-starter-jdbc</artifactId>
+			<!--<version>2.0.2</version>-->
+			<scope>test</scope>
+		</dependency>
 		<!-- Soporte para Test de arquitectura -->
 		<dependency>
 			<groupId>org.springframework.modulith</groupId>
