@@ -42,3 +42,11 @@ INSERT INTO ticket_types (id, show_time_id, name, price, capacity) VALUES
 --rollback DELETE FROM ticket_types WHERE show_time_id = 'c9b7fad8-4e04-4318-b3c8-520ac1d175f5';
 --rollback DELETE FROM show_times WHERE id = 'c9b7fad8-4e04-4318-b3c8-520ac1d175f5';
 --rollback DELETE FROM events WHERE id = 'af3af570-c810-488d-a351-ee0b220b4167';
+
+--changeset rafae:seed-04
+--comment: Datos maestros de customer (password: admin123)
+
+INSERT INTO users (id, username, email, password_hash, role_id) VALUES
+    ('bdfa737e-a849-4909-8ea2-d6a020a183ee', 'customer', 'customer@quickticket.com', '$2a$10$8.UnVuG9HHgffUDAlk8q6uy5iyLzV.H8Yw.7f64S2f6fS2f6fS2f6', '8c3c954f-5c84-41a4-b06b-f015028de48e');
+
+--rollback DELETE FROM users WHERE id = 'bdfa737e-a849-4909-8ea2-d6a020a183ee';

@@ -11,15 +11,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 public class ReservationCleanupWorker {
 
-    //private final ReservationMapper reservationMapper;
+    private final ReservationMapper reservationMapper;
 
     // Se ejecuta cada 1 minuto (60000 ms)
-/*    @Scheduled(fixedRate = 60000)
+    @Scheduled(fixedRate = 60000)
     @Transactional
     public void cleanup() {
         int releasedCount = reservationMapper.releaseExpiredReservations();
         if (releasedCount > 0) {
             log.info("Limpieza de inventario: Se han liberado {} asientos expirados.", releasedCount);
         }
-    }*/
+    }
 }

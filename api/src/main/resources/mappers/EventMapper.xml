@@ -17,12 +17,14 @@
         <collection property="showTimes" ofType="sv.com.quickticket.api.event.ShowTime">
             <id property="id" column="st_id" javaType="java.util.UUID" />
             <result property="venueId" column="st_venue_id" javaType="java.util.UUID" />
+            <result property="eventId" column="st_event_id" javaType="java.util.UUID" />
             <result property="startTime" column="st_start_time" />
             <result property="availableTickets" column="st_available_tickets" />
 
             <!-- Mapeo de TicketTypes dentro de cada ShowTime -->
             <collection property="ticketTypes" ofType="sv.com.quickticket.api.event.TicketType">
                 <id property="id" column="tt_id" javaType="java.util.UUID" />
+                <result property="showTimeId" column="tt_show_time_id" javaType="java.util.UUID" />
                 <result property="name" column="tt_name" />
                 <result property="price" column="tt_price" />
                 <result property="capacity" column="tt_capacity" />
@@ -40,9 +42,11 @@
         e.created_at as e_created_at,
         st.id as st_id,
         st.venue_id as st_venue_id,
+        st.event_id as st_event_id,
         st.start_time as st_start_time,
         st.available_tickets as st_available_tickets,
         tt.id as tt_id,
+        tt.show_time_id as tt_show_time_id,
         tt.name as tt_name,
         tt.price as tt_price,
         tt.capacity as tt_capacity
