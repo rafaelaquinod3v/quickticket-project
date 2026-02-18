@@ -34,6 +34,7 @@
         )
     </insert>
 
+
     <!-- Buscar reserva por ID -->
     <select id="findById" resultMap="ReservationResultMap">
         SELECT id, show_time_id, seat_id, ticket_type_id, user_id, status, expires_at, created_at

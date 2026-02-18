@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="sv.com.quickticket.api.venue.VenueMapper">
+
+    <resultMap id="VenueWithSeatsMap" type="sv.com.quickticket.api.venue.Venue">
+        <id property="id" column="v_id" javaType="java.util.UUID" />
+        <result property="name" column="v_name" />
+        <result property="address" column="v_address" />
+        <result property="totalCapacity" column="v_capacity" />
+
+        <collection property="seats" ofType="sv.com.quickticket.api.venue.Seat">
+            <id property="id" column="s_id" javaType="java.util.UUID" />
+            <result property="rowName" column="s_row" />
+            <result property="seatNumber" column="s_number" />
+            <result property="isBlocked" column="s_blocked" />
+        </collection>
+    </resultMap>
+
+    <!-- Obtener el mapa completo de un recinto -->
+    <select id="findByIdWithSeats" resultMap="VenueWithSeatsMap">
+        SELECT
+        v.id as v_id,
+        v.name as v_name,
+        v.address as v_address,
+        v.total_capacity as v_capacity,
+        s.id as s_id,
+        s.row_name as s_row,
+        s.seat_number as s_number,
+        s.is_blocked as s_blocked
+        FROM venues v
+        LEFT JOIN seats s ON v.id = s.venue_id
+        WHERE v.id = #{id}
+        ORDER BY s.row_name, s.seat_number
+    </select>
+
+</mapper>

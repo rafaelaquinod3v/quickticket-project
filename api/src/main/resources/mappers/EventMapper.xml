@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="sv.com.quickticket.api.event.EventMapper">
+
+    <resultMap id="FullEventResultMap" type="sv.com.quickticket.api.event.Event">
+        <id property="id" column="e_id" javaType="java.util.UUID" />
+        <result property="name" column="e_name" />
+        <result property="description" column="e_description" />
+        <result property="category" column="e_category" />
+        <result property="active" column="e_active" />
+        <result property="createdAt" column="e_created_at" />
+
+        <!-- Mapeo de ShowTimes -->
+        <collection property="showTimes" ofType="sv.com.quickticket.api.event.ShowTime">
+            <id property="id" column="st_id" javaType="java.util.UUID" />
+            <result property="venueId" column="st_venue_id" javaType="java.util.UUID" />
+            <result property="startTime" column="st_start_time" />
+            <result property="availableTickets" column="st_available_tickets" />
+
+            <!-- Mapeo de TicketTypes dentro de cada ShowTime -->
+            <collection property="ticketTypes" ofType="sv.com.quickticket.api.event.TicketType">
+                <id property="id" column="tt_id" javaType="java.util.UUID" />
+                <result property="name" column="tt_name" />
+                <result property="price" column="tt_price" />
+                <result property="capacity" column="tt_capacity" />
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="findFullEventById" resultMap="FullEventResultMap">
+        SELECT
+        e.id as e_id,
+        e.name as e_name,
+        e.description as e_description,
+        e.category as e_category,
+        e.active as e_active,
+        e.created_at as e_created_at,
+        st.id as st_id,
+        st.venue_id as st_venue_id,
+        st.start_time as st_start_time,
+        st.available_tickets as st_available_tickets,
+        tt.id as tt_id,
+        tt.name as tt_name,
+        tt.price as tt_price,
+        tt.capacity as tt_capacity
+        FROM events e
+        LEFT JOIN show_times st ON e.id = st.event_id
+        LEFT JOIN ticket_types tt ON st.id = tt.show_time_id
+        WHERE e.id = #{id} AND e.active = true
+    </select>
+
+    <!-- Eventos sin asientos numerados -->
+    <update id="decreaseAvailableTickets">
+        UPDATE show_times
+        SET available_tickets = available_tickets - 1
+        WHERE id = #{showTimeId}
+        AND available_tickets > 0
+    </update>
+</mapper>

@@ -12,3 +12,7 @@ databaseChangeLog:
   # 2. Definición de Eventos y Recintos
   - include:
       file: db/changelog/002-events-core.sql
+
+  # 3. Permitir multirecinto
+  - include:
+      file: db/changelog/003-show_times-venue.sql
