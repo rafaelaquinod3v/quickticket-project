@@ -1,0 +1,36 @@
+<!-- src/app/pages/my-tickets/my-tickets.component.html -->
+<div class="container">
+  <header style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Mis Entradas</h2>
+    <button routerLink="/" class="btn-outline">← Volver a la Cartelera</button>
+  </header>
+
+  <div class="tickets-list">
+    @for (t of tickets(); track t.ticketId) {
+      <div class="ticket-card" id="ticket-{{t.ticketId}}">
+        <div class="ticket-info">
+          <h3>{{ t.eventName }}</h3>
+          <p><strong>Fecha:</strong> {{ t.eventDate | date:'medium' }}</p>
+          <p><strong>Ticket #:</strong> {{ t.ticketNumber }}</p>
+          <p class="price">Pagado: {{ t.price | currency }}</p>
+        </div>
+        
+        <div class="ticket-qr">
+          <!-- Simulación de QR usando el hash del backend -->
+          <div class="qr-placeholder">
+            <small>QR CODE</small>
+            <p>{{ t.qrCode.substring(0,8) }}</p>
+          </div>
+          <button (click)="downloadTicket(t)" class="btn-download">
+            📥 Descargar PDF
+          </button>
+        </div>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>Aún no tienes tickets. ¡Ve al catálogo y elige tu próximo evento!</p>
+        <button routerLink="/">Ver Eventos</button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,44 @@
+.ticket-card {
+  display: flex;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.ticket-info {
+  padding: 20px;
+  flex: 2;
+  border-right: 2px dashed #eee;
+}
+
+.ticket-qr {
+  padding: 20px;
+  flex: 1;
+  text-align: center;
+  background: #fcfcfc;
+}
+
+.qr-placeholder {
+  width: 100px;
+  height: 100px;
+  background: #eee;
+  margin: 0 auto 10px;
+  border: 1px solid #333;
+}
+
+.btn-download {
+  background: #34495e;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Regla mágica para el botón "Descargar" */
+@media print {
+  .btn-download, h2, .nav-bar { display: none; }
+  .ticket-card { border: 1px solid black; margin: 0; }
+}

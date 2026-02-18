@@ -1,0 +1,34 @@
+
+@if (event(); as e) {
+  <div class="container">
+    <h2>{{ e.name }}</h2>
+    <p>{{ e.description }}</p>
+
+    <div class="selection-box">
+      <label>Selecciona tu horario:</label>
+      <select (change)="onShowTimeChange(stSelector.value)" #stSelector>
+        @for (st of event()?.showTimes; track st.id; let i = $index) {
+            <option [value]="i">{{ st.startTime | date:'short' }}</option>
+        }
+    </select>
+    </div>
+    
+    <button (click)="location.back()" class="btn-back">
+      ← Volver
+    </button>
+
+
+    <div class="map-container">
+      <h3>Mapa de Asientos</h3>
+      <div class="grid-seats">
+        @for (seat of seats(); track seat.seatId) {
+          <div class="seat" 
+               [class.occupied]="!seat.isAvailable || seat.isBlocked"
+               (click)="selectSeat(seat)">
+            {{ seat.rowName }}{{ seat.seatNumber }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

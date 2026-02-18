@@ -1,0 +1,20 @@
+
+<div class="payment-container">
+  <h2>Finalizar Compra</h2>
+  <div class="payment-card">
+    <p>ID de Reserva: <code>{{ bookingId() }}</code></p>
+    
+    <div class="form-group">
+      <label>Número de Tarjeta (Simulación)</label>
+      <input type="text" placeholder="XXXX XXXX XXXX XXXX" disabled>
+    </div>
+
+    <button (click)="processPayment()" [disabled]="isProcessing()">
+      {{ isProcessing() ? 'Validando Pago...' : 'Pagar Ahora' }}
+    </button>
+  </div>
+  
+  <p class="timer-msg">
+    Recuerda: Si no completas el pago pronto, tu asiento será liberado.
+  </p>
+</div>

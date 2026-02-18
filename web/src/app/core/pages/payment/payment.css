@@ -1,0 +1,7 @@
+.payment-container { max-width: 450px; margin: 50px auto; text-align: center; }
+.payment-card { background: white; border: 1px solid #ddd; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.form-group { margin: 20px 0; text-align: left; }
+input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; background: #f0f0f0; }
+button { width: 100%; background: #28a745; color: white; padding: 15px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+button:disabled { background: #6c757d; }
+.timer-msg { margin-top: 20px; color: #666; font-style: italic; }

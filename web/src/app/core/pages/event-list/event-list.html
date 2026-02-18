@@ -1,0 +1,15 @@
+<!-- src/app/pages/event-list/event-list.component.html -->
+<div class="container">
+  <h1>Próximos Eventos</h1>
+  <div class="event-grid">
+    @for (event of events(); track event.id) {
+      <div class="event-card">
+        <h3>{{ event.name }}</h3>
+        <p class="category">{{ event.category }}</p>
+        <p>{{ event.description }}</p>
+        <button [routerLink]="['/event', event.id]">Comprar Tickets</button>
+      </div>
+    }
+  </div>
+</div>
+

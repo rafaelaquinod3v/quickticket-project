@@ -1,0 +1,58 @@
+.grid-seats {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr); /* Ajustar según el recinto */
+  gap: 8px;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.seat {
+  width: 40px;
+  height: 40px;
+  background-color: #2ecc71; /* Disponible */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.seat.occupied {
+  background-color: #e74c3c; /* Ocupado */
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.seat:hover:not(.occupied) {
+  transform: scale(1.1);
+  background-color: #27ae60;
+}
+
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid #ccc;
+  color: #666;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  margin-bottom: 1rem;
+}
+
+.btn-back:hover {
+  background-color: #f8f9fa;
+  border-color: #2c3e50;
+  color: #2c3e50;
+  transform: translateX(-3px); /* Pequeño efecto de empuje hacia la izquierda */
+}
+
+.btn-back:active {
+  transform: scale(0.95);
+}
