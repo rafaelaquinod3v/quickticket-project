@@ -26,6 +26,6 @@ databaseChangeLog:
 
   # 4. Carga de Datos (Contenido)
   - include:
-      file: db/changelog/sql/004-seed-data.sql
+      file: db/changelog/004-seed-data.sql
       # Opcional: solo cargar en perfiles de desarrollo o pruebas
       # context: dev

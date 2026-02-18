@@ -3,42 +3,42 @@
 --changeset rafae:seed-01
 --comment: Datos maestros de Roles y Usuario de prueba (password: admin123)
 INSERT INTO roles (id, name, description) VALUES
-('a1a1a1a1-1111-1111-1111-aaaaaaaaaaaa', 'ADMIN', 'Administrador del sistema'),
-('b2b2b2b2-2222-2222-2222-bbbbbbbbbbbb', 'CUSTOMER', 'Cliente final');
+('780d7f8d-89ba-4f11-8a97-26e77decbe28', 'SYSADMIN', 'Administrador del sistema'),
+('8c3c954f-5c84-41a4-b06b-f015028de48e', 'SYSCUSTOMER', 'Cliente final');
 
 INSERT INTO users (id, username, email, password_hash, role_id) VALUES
-('u1u1u1u1-1111-1111-1111-uuuuuuuuuuuu', 'admin', 'admin@quickticket.com', '$2a$10$8.UnVuG9HHgffUDAlk8q6uy5iyLzV.H8Yw.7f64S2f6fS2f6fS2f6', 'a1a1a1a1-1111-1111-1111-aaaaaaaaaaaa');
+('334135e9-b11b-4185-abeb-87fe31c50f5e', 'admin', 'admin@quickticket.com', '$2a$10$8.UnVuG9HHgffUDAlk8q6uy5iyLzV.H8Yw.7f64S2f6fS2f6fS2f6', '780d7f8d-89ba-4f11-8a97-26e77decbe28');
 
---rollback DELETE FROM users WHERE id = 'u1u1u1u1-1111-1111-1111-uuuuuuuuuuuu';
---rollback DELETE FROM roles WHERE id IN ('a1a1a1a1-1111-1111-1111-aaaaaaaaaaaa', 'b2b2b2b2-2222-2222-2222-bbbbbbbbbbbb');
+--rollback DELETE FROM users WHERE id = '334135e9-b11b-4185-abeb-87fe31c50f5e';
+--rollback DELETE FROM roles WHERE id IN ('780d7f8d-89ba-4f11-8a97-26e77decbe28', '8c3c954f-5c84-41a4-b06b-f015028de48e');
 
 --changeset rafae:seed-02
 --comment: Datos del Recinto (Venue) y Asientos de prueba
 INSERT INTO venues (id, name, address, total_capacity) VALUES
-('v1v1v1v1-1111-1111-1111-vvvvvvvvvvvv', 'Teatro Nacional', 'Centro Histórico, San Salvador', 500);
+('e924ad14-d8e3-4f3d-b116-dd894720c785', 'Teatro Nacional', 'Centro Histórico, San Salvador', 500);
 
 -- Insertamos 4 asientos de prueba (Fila A)
 INSERT INTO seats (id, venue_id, row_name, seat_number) VALUES
-('s1s1s1s1-1111-1111-1111-ssssssssssss', 'v1v1v1v1-1111-1111-1111-vvvvvvvvvvvv', 'A', 1),
-('s2s2s2s2-2222-2222-2222-ssssssssssss', 'v1v1v1v1-1111-1111-1111-vvvvvvvvvvvv', 'A', 2),
-('s3s3s3s3-3333-3333-3333-ssssssssssss', 'v1v1v1v1-1111-1111-1111-vvvvvvvvvvvv', 'A', 3),
-('s4s4s4s4-4444-4444-4444-ssssssssssss', 'v1v1v1v1-1111-1111-1111-vvvvvvvvvvvv', 'A', 4);
+('2f7fecc9-75ea-4453-86f1-e9862bfcc2d6', 'e924ad14-d8e3-4f3d-b116-dd894720c785', 'A', 1),
+('0e1463f1-7883-4a66-a273-6717beb23649', 'e924ad14-d8e3-4f3d-b116-dd894720c785', 'A', 2),
+('e3e4c923-3d10-4c29-aa7d-90241df89bda', 'e924ad14-d8e3-4f3d-b116-dd894720c785', 'A', 3),
+('9c026761-7319-4576-a2b7-8a28caa43daa', 'e924ad14-d8e3-4f3d-b116-dd894720c785', 'A', 4);
 
---rollback DELETE FROM seats WHERE venue_id = 'v1v1v1v1-1111-1111-1111-vvvvvvvvvvvv';
---rollback DELETE FROM venues WHERE id = 'v1v1v1v1-1111-1111-1111-vvvvvvvvvvvv';
+--rollback DELETE FROM seats WHERE venue_id = 'e924ad14-d8e3-4f3d-b116-dd894720c785';
+--rollback DELETE FROM venues WHERE id = 'e924ad14-d8e3-4f3d-b116-dd894720c785';
 
 --changeset rafae:seed-03
 --comment: Evento, Horario y Precios
 INSERT INTO events (id, name, description, category, active) VALUES
-('e1e1e1e1-1111-1111-1111-eeeeeeeeeeee', 'Concierto Filarmónica', 'Un viaje por los clásicos', 'MUSICA', true);
+('af3af570-c810-488d-a351-ee0b220b4167', 'Concierto Filarmónica', 'Un viaje por los clásicos', 'MUSICA', true);
 
 INSERT INTO show_times (id, event_id, venue_id, start_time, available_tickets) VALUES
-('st1st1st-1111-1111-1111-tttttttttttt', 'e1e1e1e1-1111-1111-1111-eeeeeeeeeeee', 'v1v1v1v1-1111-1111-1111-vvvvvvvvvvvv', '2026-05-20 20:00:00', 100);
+('c9b7fad8-4e04-4318-b3c8-520ac1d175f5', 'af3af570-c810-488d-a351-ee0b220b4167', 'e924ad14-d8e3-4f3d-b116-dd894720c785', '2026-05-20 20:00:00', 100);
 
 INSERT INTO ticket_types (id, show_time_id, name, price, capacity) VALUES
-('tt1tt1tt-1111-1111-1111-pppppppppppp', 'st1st1st-1111-1111-1111-tttttttttttt', 'VIP Numerado', 50.00, 50),
-('tt2tt2tt-2222-2222-2222-pppppppppppp', 'st1st1st-1111-1111-1111-tttttttttttt', 'General', 25.00, 50);
+('482eeb3d-bde4-4c5c-850d-463769205592', 'c9b7fad8-4e04-4318-b3c8-520ac1d175f5', 'VIP Numerado', 50.00, 50),
+('cc2185b9-af9f-426c-aec8-08e5d8c5159f', 'c9b7fad8-4e04-4318-b3c8-520ac1d175f5', 'General', 25.00, 50);
 
---rollback DELETE FROM ticket_types WHERE show_time_id = 'st1st1st-1111-1111-1111-tttttttttttt';
---rollback DELETE FROM show_times WHERE id = 'st1st1st-1111-1111-1111-tttttttttttt';
---rollback DELETE FROM events WHERE id = 'e1e1e1e1-1111-1111-1111-eeeeeeeeeeee';
+--rollback DELETE FROM ticket_types WHERE show_time_id = 'c9b7fad8-4e04-4318-b3c8-520ac1d175f5';
+--rollback DELETE FROM show_times WHERE id = 'c9b7fad8-4e04-4318-b3c8-520ac1d175f5';
+--rollback DELETE FROM events WHERE id = 'af3af570-c810-488d-a351-ee0b220b4167';
