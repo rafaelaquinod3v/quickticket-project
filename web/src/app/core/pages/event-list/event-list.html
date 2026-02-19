@@ -10,6 +10,17 @@
         <button [routerLink]="['/event', event.id]">Comprar Tickets</button>
       </div>
     }
+    <!-- En event-list.component.html -->
+    @if (events().length === 0) {
+      @for (i of [1]; track i) {
+        <div class="event-card skeleton-pulse">
+          <div style="height: 200px; background: #eee;"></div>
+          <div style="padding: 20px;">
+            <div style="height: 20px; background: #eee; width: 70%;"></div>
+          </div>
+        </div>
+      }
+    }
   </div>
 </div>
 

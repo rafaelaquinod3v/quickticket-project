@@ -1,1 +1,7 @@
-<p>navbar.component works!</p>
+<nav class="navbar">
+    <div class="logo" routerLink="/">QuickTicket 🎫</div>
+    <div class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Cartelera</a>
+    <a routerLink="/tickets" routerLinkActive="active">Mis Tickets</a>
+    </div>
+</nav>
