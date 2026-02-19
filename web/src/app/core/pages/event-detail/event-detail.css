@@ -1,68 +1,529 @@
+/* ===== MATERIAL 3 — EVENT DETAIL PAGE ===== */
 
-/* --------------------------------------------------------- */
-.grid-seats {
-  perspective: 1000px; /* Para darle profundidad */
+:host {
+  --md-primary: #1a73e8;
+  --md-primary-light: #e8f0fe;
+  --md-primary-dark: #1557b0;
+  --md-secondary: #00897b;
+  --md-secondary-light: #e0f2f1;
+  --md-surface: #ffffff;
+  --md-surface-variant: #f8f9fa;
+  --md-on-surface: #202124;
+  --md-on-surface-variant: #5f6368;
+  --md-outline: #dadce0;
+  --md-error: #d93025;
+
+  --md-seat-available: #e8f0fe;
+  --md-seat-available-border: #a8c5fd;
+  --md-seat-hover: var(--md-primary);
+  --md-seat-selected: #1a73e8;
+  --md-seat-occupied: #f1f3f4;
+  --md-seat-occupied-border: #e0e0e0;
+
+  --md-elevation-1: 0 1px 2px rgba(0,0,0,0.1), 0 1px 3px 1px rgba(0,0,0,0.07);
+  --md-elevation-2: 0 1px 2px rgba(0,0,0,0.12), 0 2px 6px 2px rgba(0,0,0,0.09);
+  --md-motion: cubic-bezier(0.4, 0, 0.2, 1);
+  --md-font: 'Google Sans', 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
-.seat {
-  width: 32px;
-  height: 32px;
-  background: #e2e8f0;
-  border-radius: 6px 6px 2px 2px; /* Forma de respaldo de silla */
-  transition: all 0.2s;
-  border-bottom: 3px solid #cbd5e1;
+/* ===== PAGE LAYOUT ===== */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  font-family: var(--md-font);
+  color: var(--md-on-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.seat:not(.occupied):hover {
-  background: #2ecc71;
-  border-bottom-color: #27ae60;
-  transform: scale(1.2);
+/* ===== MD CARD ===== */
+.md-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline);
+  border-radius: 16px;
+  box-shadow: var(--md-elevation-1);
+  overflow: hidden;
 }
 
-.seat.occupied {
-  background: #f1f5f9;
-  border-bottom-color: #e2e8f0;
-  color: #cbd5e1;
-  cursor: not-allowed;
+/* ===== PAGE HEADER ===== */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
 }
 
-/* Indicador de Pantalla/Escenario */
-.stage {
-  width: 80%;
-  height: 8px;
-  background: #94a3b8;
-  margin: 0 auto 40px;
-  border-radius: 100px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-  text-align: center;
-  font-size: 0.7rem;
-  color: #64748b;
-  text-transform: uppercase;
+.header-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-
-.btn-back {
+.event-category-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: none;
-  border: 1px solid #ccc;
-  color: #666;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--md-primary-light);
+  color: var(--md-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.event-title {
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.3;
+  color: var(--md-on-surface);
+}
+
+.event-description {
   font-size: 0.9rem;
-  transition: all 0.2s ease;
-  margin-bottom: 1rem;
+  color: var(--md-on-surface-variant);
+  line-height: 1.6;
+  margin: 0;
 }
 
-.btn-back:hover {
-  background-color: #f8f9fa;
-  border-color: #2c3e50;
-  color: #2c3e50;
-  transform: translateX(-3px); /* Pequeño efecto de empuje hacia la izquierda */
+/* ===== BACK BUTTON ===== */
+.btn-back {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  transition: background 200ms var(--md-motion), color 200ms var(--md-motion);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.btn-back:active {
-  transform: scale(0.95);
+.btn-back::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 200ms var(--md-motion);
+}
+
+.btn-back:hover { color: var(--md-primary); }
+.btn-back:hover::before { opacity: 0.08; }
+.btn-back:active::before { opacity: 0.16; }
+
+/* Ripple */
+.ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(26,115,232,0.25) 1%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  border-radius: inherit;
+  transition: transform 0.4s var(--md-motion), opacity 0.4s;
+}
+.ripple:active::after { transform: scale(2.5); opacity: 1; transition: 0s; }
+
+/* ===== MATERIAL ICON ===== */
+.mat-icon {
+  font-family: 'Material Icons', sans-serif;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ===== SHOWTIME SELECTOR ===== */
+.selection-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+}
+
+.field-label .mat-icon {
+  color: var(--md-primary);
+}
+
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.md-select {
+  width: 100%;
+  height: 48px;
+  padding: 0 44px 0 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--md-outline);
+  background: var(--md-surface);
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+  color: var(--md-on-surface);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 200ms var(--md-motion),
+    box-shadow 200ms var(--md-motion);
+}
+
+.md-select:hover {
+  border-color: var(--md-on-surface-variant);
+}
+
+.md-select:focus {
+  border-color: var(--md-primary);
+  border-width: 2px;
+  box-shadow: 0 0 0 3px rgba(26,115,232,0.12);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: var(--md-on-surface-variant);
+  font-size: 24px;
+}
+
+/* ===== SEAT MAP CARD ===== */
+.seat-map-card {
+  padding: 24px;
+}
+
+.seat-map-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.seat-map-header .mat-icon {
+  color: var(--md-primary);
+  font-size: 22px;
+}
+
+.seat-map-header h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--md-on-surface);
+}
+
+/* ===== STAGE ===== */
+.stage-wrapper {
+  margin-bottom: 32px;
+}
+
+.stage {
+  position: relative;
+  width: 70%;
+  margin: 0 auto;
+  height: 10px;
+  background: linear-gradient(90deg, #c6d4f9, var(--md-primary), #c6d4f9);
+  border-radius: 100px;
+  box-shadow: 0 4px 16px rgba(26,115,232,0.3);
+}
+
+.stage::after {
+  content: 'ESCENARIO';
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+}
+
+/* ===== LEGEND ===== */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--md-on-surface-variant);
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.legend-dot.available {
+  background: var(--md-seat-available);
+  border: 1.5px solid var(--md-seat-available-border);
+}
+
+.legend-dot.selected {
+  background: var(--md-seat-selected);
+  border: 1.5px solid var(--md-primary-dark);
+}
+
+.legend-dot.occupied {
+  background: var(--md-seat-occupied);
+  border: 1.5px solid var(--md-seat-occupied-border);
+}
+
+/* ===== SEAT GRID ===== */
+.grid-seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* ===== SEAT BUTTON ===== */
+.seat {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  background: var(--md-seat-available);
+  border: 1.5px solid var(--md-seat-available-border);
+  border-radius: 6px 6px 3px 3px;
+  border-bottom-width: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    background 180ms var(--md-motion),
+    border-color 180ms var(--md-motion),
+    transform 180ms var(--md-motion),
+    box-shadow 180ms var(--md-motion);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.seat-label {
+  font-size: 0.6rem;
+  font-family: var(--md-font);
+  font-weight: 500;
+  color: var(--md-primary);
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* Hover — available */
+.seat:not(.occupied):not(.selected):hover {
+  background: var(--md-primary-light);
+  border-color: var(--md-primary);
+  transform: scale(1.15) translateY(-2px);
+  box-shadow: 0 4px 12px rgba(26,115,232,0.25);
+  z-index: 1;
+}
+
+/* Selected */
+.seat.selected {
+  background: var(--md-seat-selected);
+  border-color: var(--md-primary-dark);
+  box-shadow: 0 2px 8px rgba(26,115,232,0.35);
+}
+
+.seat.selected .seat-label {
+  color: #ffffff;
+}
+
+/* Occupied / Blocked */
+.seat.occupied {
+  background: var(--md-seat-occupied);
+  border-color: var(--md-seat-occupied-border);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.seat.occupied .seat-label {
+  color: #bdbdbd;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .event-title { font-size: 1.35rem; }
+
+  .seat {
+    width: 30px;
+    height: 30px;
+  }
+
+  .seat-label { font-size: 0.5rem; }
+
+  .stage { width: 85%; }
+}
+
+
+/* ===== MD OUTLINED SELECT — Material Design 3 ===== */
+
+.selection-card {
+  padding: 24px;
+}
+
+/* Floating label wrapper */
+.md-field {
+  position: relative;
+  width: 100%;
+}
+
+/* El <select> real — oculto visualmente pero funcional */
+.md-select {
+  width: 100%;
+  height: 56px;
+  padding: 20px 48px 8px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--md-outline);
+  background: var(--md-surface);
+  font-family: var(--md-font);
+  font-size: 1rem;
+  color: var(--md-on-surface);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 200ms var(--md-motion),
+    box-shadow 200ms var(--md-motion);
+  /* Necesario para que el label flote encima */
+  z-index: 0;
+}
+
+/* ---- Floating label ---- */
+.md-label {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  font-family: var(--md-font);
+  font-size: 1rem;
+  color: var(--md-on-surface-variant);
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    top 180ms var(--md-motion),
+    font-size 180ms var(--md-motion),
+    color 180ms var(--md-motion),
+    transform 180ms var(--md-motion);
+  z-index: 1;
+}
+
+/* Label flotante — se activa siempre (el select ya tiene un valor) */
+.md-select ~ .md-label {
+  top: 10px;
+  transform: translateY(0) scale(0.75);
+  font-size: 0.75rem;
+  color: var(--md-primary);
+}
+
+/* ---- Leading icon ---- */
+.field-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Material Icons', sans-serif;
+  font-style: normal;
+  font-size: 20px;
+  color: var(--md-primary);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Con ícono, desplaza el texto */
+.md-field--with-icon .md-select {
+  padding-left: 44px;
+}
+
+.md-field--with-icon .md-label {
+  left: 44px;
+}
+
+/* ---- Trailing chevron ---- */
+.field-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Material Icons', sans-serif;
+  font-style: normal;
+  font-size: 24px;
+  color: var(--md-on-surface-variant);
+  pointer-events: none;
+  transition: transform 200ms var(--md-motion), color 200ms var(--md-motion);
+  z-index: 2;
+}
+
+/* Hover state */
+.md-select:hover {
+  border-color: var(--md-on-surface);
+}
+
+.md-select:hover ~ .field-arrow {
+  color: var(--md-on-surface);
+}
+
+/* Focus state */
+.md-select:focus {
+  border-color: var(--md-primary);
+  border-width: 2px;
+  box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
+}
+
+.md-select:focus ~ .md-label {
+  color: var(--md-primary);
+}
+
+.md-select:focus ~ .field-arrow {
+  transform: translateY(-50%) rotate(180deg);
+  color: var(--md-primary);
+}
+
+/* ---- Supporting text debajo del campo ---- */
+.field-support {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 0 16px;
+  font-size: 0.75rem;
+  color: var(--md-on-surface-variant);
+  font-family: var(--md-font);
+}
+
+.field-support .mat-icon {
+  font-size: 14px;
+  line-height: 1;
 }

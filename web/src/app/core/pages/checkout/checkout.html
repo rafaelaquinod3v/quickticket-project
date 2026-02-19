@@ -1,28 +1,104 @@
+<!-- src/app/pages/checkout/checkout.component.html -->
 
-<div class="checkout-container">
-  <h2>Resumen de tu reserva</h2>
-  
-  @if (selection; as s) {
-    <div class="summary-card">
-      <p><strong>Evento:</strong> {{ s.event.name }}</p>
-      <p><strong>Fecha:</strong> {{ s.showTime.startTime | date:'medium' }}</p>
-      <p><strong>Ubicación:</strong> {{ s.seat ? 'Asiento ' + s.seat.rowName + s.seat.seatNumber : 'General' }}</p>
-      <p><strong>Categoría:</strong> {{ s.ticketType.name }}</p>
-      <hr>
-      <p class="total">Total a pagar: <span>{{ s.ticketType.price | currency }}</span></p>
-    </div>
-    <button (click)="location.back()" class="btn-back">
-      ← Volver
-    </button>
-    <div class="timer-warning">
-      ⚠️ Tienes 10 minutos para completar el pago antes de que se libere tu asiento.
+@if (selection; as s) {
+  <div class="checkout-container">
+
+    <!-- Header -->
+    <div class="page-header">
+      <button class="btn-icon ripple" (click)="location.back()" aria-label="Volver">
+        <span class="mat-icon">arrow_back</span>
+      </button>
+      <h2 class="page-title">Resumen de reserva</h2>
     </div>
 
-    <button (click)="confirmReservation()" [disabled]="loading()">
-      {{ loading() ? 'Procesando...' : 'Confirmar y Pagar' }}
-    </button>
-  } @else {
-    <p>No hay ninguna selección activa. <a routerLink="/">Volver al catálogo</a></p>
-  }
-</div>
+    <!-- Timer banner -->
+    <div class="timer-banner" role="alert" aria-live="polite">
+      <span class="mat-icon timer-icon">timer</span>
+      <div class="timer-text">
+        <strong>Tiempo restante para confirmar</strong>
+        <span>Tu asiento está reservado por <strong>10 minutos</strong>. Completa el pago antes de que se libere.</span>
+      </div>
+    </div>
 
+    <!-- Summary card -->
+    <div class="md-card summary-card">
+      <div class="card-section-title">
+        Detalle de la reserva
+      </div>
+
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span class="row-label">
+            <span class="mat-icon">event</span>Evento
+          </span>
+          <span class="row-value">{{ s.event.name }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span class="row-label">
+            <span class="mat-icon">calendar_today</span>Fecha
+          </span>
+          <span class="row-value">{{ s.showTime.startTime | date:'EEEE d MMM · h:mm a' }}</span>
+        </div>
+
+        <div class="summary-row">
+          <span class="row-label">
+            <span class="mat-icon">chair</span>Ubicación
+          </span>
+          <span class="row-value">
+            {{ s.seat ? 'Asiento ' + s.seat.rowName + s.seat.seatNumber : 'General' }}
+          </span>
+        </div>
+
+        <div class="summary-row">
+          <span class="row-label">
+            <span class="mat-icon">local_offer</span>Categoría
+          </span>
+          <span class="row-value">
+            <span class="category-chip">{{ s.ticketType.name }}</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="total-row">
+        <span class="total-label">Total a pagar</span>
+        <span class="total-amount">{{ s.ticketType.price | currency }}</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn-confirm ripple"
+              (click)="confirmReservation()"
+              [disabled]="loading()"
+              [class.loading]="loading()">
+        @if (loading()) {
+          <span class="spinner"></span>
+          <span>Procesando...</span>
+        } @else {
+          <span class="mat-icon">lock</span>
+          <span>Confirmar y Pagar</span>
+        }
+      </button>
+
+      <p class="secure-note">
+        <span class="mat-icon">verified_user</span>
+        Pago seguro · Cifrado SSL
+      </p>
+    </div>
+
+  </div>
+
+} @else {
+  <div class="empty-state">
+    <span class="mat-icon empty-icon">confirmation_number</span>
+    <h3>Sin selección activa</h3>
+    <p>No hay ninguna reserva en curso.</p>
+    <a class="btn-link ripple" routerLink="/">
+      <span class="mat-icon">arrow_back</span>
+      Volver al catálogo
+    </a>
+  </div>
+}

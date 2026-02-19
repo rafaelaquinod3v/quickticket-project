@@ -1,36 +1,86 @@
 <!-- src/app/pages/my-tickets/my-tickets.component.html -->
 <div class="container">
-  <header style="display: flex; justify-content: space-between; align-items: center;">
-    <h2>Mis Entradas</h2>
-    <button routerLink="/" class="btn-outline">← Volver a la Cartelera</button>
-  </header>
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-left">
+      <span class="mat-icon header-icon">confirmation_number</span>
+      <h2 class="page-title">Mis Entradas</h2>
+    </div>
+    <a class="btn-outlined ripple" routerLink="/">
+      <span class="mat-icon">arrow_back</span>
+      <span>Cartelera</span>
+    </a>
+  </div>
 
   <div class="tickets-list">
     @for (t of tickets(); track t.ticketId) {
+
       <div class="ticket-card" id="ticket-{{t.ticketId}}">
+
+        <!-- Notch left -->
+        <div class="notch notch-left"></div>
+        <!-- Notch right -->
+        <div class="notch notch-right"></div>
+
+        <!-- Info section -->
         <div class="ticket-info">
-          <h3>{{ t.eventName }}</h3>
-          <p><strong>Fecha:</strong> {{ t.eventDate | date:'medium' }}</p>
-          <p><strong>Ticket #:</strong> {{ t.ticketNumber }}</p>
-          <p class="price">Pagado: {{ t.price | currency }}</p>
-        </div>
-        
-        <div class="ticket-qr">
-          <!-- Simulación de QR usando el hash del backend -->
-          <div class="qr-placeholder">
-            <small>QR CODE</small>
-            <p>{{ t.qrCode.substring(0,8) }}</p>
+          <div class="ticket-badge">
+            <span class="mat-icon">local_activity</span>
           </div>
-          <button (click)="downloadTicket(t)" class="btn-download">
-            📥 Descargar PDF
+          <h3 class="ticket-event">{{ t.eventName }}</h3>
+
+          <div class="ticket-meta">
+            <div class="meta-row">
+              <span class="mat-icon meta-icon">calendar_today</span>
+              <span>{{ t.eventDate | date:'EEEE d MMMM · h:mm a' }}</span>
+            </div>
+            <div class="meta-row">
+              <span class="mat-icon meta-icon">tag</span>
+              <span>Ticket #{{ t.ticketNumber }}</span>
+            </div>
+            <div class="meta-row">
+              <span class="mat-icon meta-icon">payments</span>
+              <span class="ticket-price">{{ t.price | currency }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perforated separator -->
+        <div class="ticket-sep">
+          <div class="sep-line"></div>
+        </div>
+
+        <!-- QR section -->
+        <div class="ticket-qr">
+          <div class="qr-box">
+            <div class="qr-grid">
+              @for (cell of qrCells(t.qrCode); track $index) {
+                <div class="qr-cell" [class.filled]="cell"></div>
+              }
+            </div>
+            <code class="qr-code">{{ t.qrCode.substring(0,8) }}</code>
+          </div>
+          <button class="btn-download ripple" (click)="downloadTicket(t)">
+            <span class="mat-icon">download</span>
+            <span>Descargar PDF</span>
           </button>
         </div>
+
       </div>
+
     } @empty {
+
       <div class="empty-state">
-        <p>Aún no tienes tickets. ¡Ve al catálogo y elige tu próximo evento!</p>
-        <button routerLink="/">Ver Eventos</button>
+        <span class="mat-icon empty-icon">local_activity</span>
+        <h3>Sin entradas aún</h3>
+        <p>Elige tu próximo evento y tus tickets aparecerán aquí.</p>
+        <a class="btn-primary ripple" routerLink="/">
+          <span class="mat-icon">search</span>
+          <span>Explorar Eventos</span>
+        </a>
       </div>
+
     }
   </div>
 </div>

@@ -1,20 +1,90 @@
+<!-- src/app/pages/payment/payment.component.html -->
 
 <div class="payment-container">
-  <h2>Finalizar Compra</h2>
-  <div class="payment-card">
-    <p>ID de Reserva: <code>{{ bookingId() }}</code></p>
-    
-    <div class="form-group">
-      <label>Número de Tarjeta (Simulación)</label>
-      <input type="text" placeholder="XXXX XXXX XXXX XXXX" disabled>
+
+  <!-- Header -->
+  <div class="page-header">
+    <span class="mat-icon header-icon">credit_card</span>
+    <h2 class="page-title">Finalizar Compra</h2>
+  </div>
+
+  <div class="md-card payment-card">
+
+    <!-- Booking ID chip -->
+    <div class="booking-id-row">
+      <span class="mat-icon">confirmation_number</span>
+      <span class="booking-label">ID de Reserva</span>
+      <code class="booking-code">{{ bookingId() }}</code>
     </div>
 
-    <button (click)="processPayment()" [disabled]="isProcessing()">
-      {{ isProcessing() ? 'Validando Pago...' : 'Pagar Ahora' }}
+    <div class="divider"></div>
+
+    <!-- Fake card form -->
+    <div class="card-form">
+
+      <div class="md-field">
+        <span class="field-icon mat-icon">credit_card</span>
+        <input class="md-input"
+               id="card-number"
+               type="text"
+               placeholder="XXXX XXXX XXXX XXXX"
+               disabled
+               maxlength="19" />
+        <label class="md-label" for="card-number">Número de Tarjeta</label>
+        <span class="field-note mat-icon" title="Simulación — no se procesa pago real">info</span>
+      </div>
+
+      <div class="card-row">
+        <div class="md-field">
+          <span class="field-icon mat-icon">date_range</span>
+          <input class="md-input" id="expiry" type="text" placeholder="MM/AA" disabled />
+          <label class="md-label" for="expiry">Vencimiento</label>
+        </div>
+        <div class="md-field">
+          <span class="field-icon mat-icon">lock</span>
+          <input class="md-input" id="cvv" type="text" placeholder="CVV" disabled />
+          <label class="md-label" for="cvv">CVV</label>
+        </div>
+      </div>
+
+      <!-- Card brand icons (decorative) -->
+      <div class="card-brands">
+        <span class="brand-pill">VISA</span>
+        <span class="brand-pill">MC</span>
+        <span class="brand-pill">AMEX</span>
+        <span class="sim-badge">
+          <span class="mat-icon">science</span>
+          Modo simulación
+        </span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Timer warning -->
+    <div class="timer-banner" role="alert">
+      <span class="mat-icon timer-icon">hourglass_bottom</span>
+      <p class="timer-msg">Si no completas el pago pronto, tu asiento será liberado automáticamente.</p>
+    </div>
+
+    <!-- Pay button -->
+    <button class="btn-pay ripple"
+            (click)="processPayment()"
+            [disabled]="isProcessing()"
+            [class.processing]="isProcessing()">
+      @if (isProcessing()) {
+        <span class="spinner"></span>
+        <span>Validando Pago...</span>
+      } @else {
+        <span class="mat-icon">lock</span>
+        <span>Pagar Ahora</span>
+      }
     </button>
+
+    <p class="secure-note">
+      <span class="mat-icon">verified_user</span>
+      Pago seguro · Datos cifrados con SSL
+    </p>
+
   </div>
-  
-  <p class="timer-msg">
-    Recuerda: Si no completas el pago pronto, tu asiento será liberado.
-  </p>
 </div>

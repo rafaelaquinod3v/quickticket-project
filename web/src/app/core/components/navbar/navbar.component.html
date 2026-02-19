@@ -1,7 +1,30 @@
-<nav class="navbar">
-    <div class="logo" routerLink="/">QuickTicket 🎫</div>
-    <div class="links">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Cartelera</a>
-    <a routerLink="/tickets" routerLinkActive="active">Mis Tickets</a>
+<!-- src/app/components/navbar/navbar.component.html -->
+<header class="md-top-app-bar">
+  <div class="bar-content">
+
+    <div class="bar-leading">
+      <span class="bar-icon" aria-hidden="true">confirmation_number</span>
+      <span class="bar-title" routerLink="/">QuickTicket</span>
     </div>
-</nav>
+
+    <nav class="bar-nav" role="navigation" aria-label="Navegación principal">
+      <a class="nav-link"
+         routerLink="/"
+         routerLinkActive="nav-link--active"
+         [routerLinkActiveOptions]="{exact: true}">
+        <span class="nav-icon" aria-hidden="true">local_activity</span>
+        <span class="nav-label">Cartelera</span>
+        <span class="nav-indicator"></span>
+      </a>
+
+      <a class="nav-link"
+         routerLink="/tickets"
+         routerLinkActive="nav-link--active">
+        <span class="nav-icon" aria-hidden="true">confirmation_number</span>
+        <span class="nav-label">Mis Tickets</span>
+        <span class="nav-indicator"></span>
+      </a>
+    </nav>
+
+  </div>
+</header>

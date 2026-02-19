@@ -4,20 +4,37 @@
     <h2>{{ e.name }}</h2>
     <p>{{ e.description }}</p>
 
-    <div class="selection-box">
-      <label>Selecciona tu horario:</label>
-      <select (change)="onShowTimeChange(stSelector.value)" #stSelector>
-        @for (st of event()?.showTimes; track st.id; let i = $index) {
-            <option [value]="i">{{ st.startTime | date:'short' }}</option>
-        }
-    </select>
+    <div class="md-card selection-card">
+
+      <div class="md-field md-field--with-icon">
+
+        <!-- Ícono leading -->
+        <span class="field-icon" aria-hidden="true">schedule</span>
+
+        <!-- Select nativo — appearance:none, estilado por CSS -->
+        <select id="showtime-select"
+                class="md-select"
+                (change)="onShowTimeChange(stSelector.value)"
+                #stSelector>
+          @for (st of e.showTimes; track st.id; let i = $index) {
+            <option [value]="i">{{ st.startTime | date:'EEEE d MMM · h:mm a' }}</option>
+          }
+        </select>
+
+        <!-- Floating label (va DESPUÉS del select en el DOM para el truco CSS ~) -->
+        <label class="md-label" for="showtime-select">Selecciona tu horario</label>
+
+        <!-- Chevron trailing -->
+        <span class="field-arrow" aria-hidden="true">expand_more</span>
+      </div>
+
+      <!-- Supporting text opcional -->
+      <p class="field-support">
+        <span class="mat-icon">info</span>
+        Los horarios son en tu zona horaria local.
+      </p>
+
     </div>
-    
-    <button (click)="location.back()" class="btn-back">
-      ← Volver
-    </button>
-
-
     <div class="map-container">
       <h3>Mapa de Asientos</h3>
       <div class="grid-seats">
@@ -30,5 +47,8 @@
         }
       </div>
     </div>
+        <button (click)="location.back()" class="btn-back">
+      ← Volver
+    </button>
   </div>
 }
