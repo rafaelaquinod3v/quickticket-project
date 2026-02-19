@@ -3,9 +3,9 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="sv.com.quickticket.api.booking.BookingMapper">
+<mapper namespace="sv.com.quickticket.api.booking.infrastructure.persistance.mapper.BookingMapper">
 
-    <resultMap id="BookingResultMap" type="sv.com.quickticket.api.booking.Booking">
+    <resultMap id="BookingResultMap" type="sv.com.quickticket.api.booking.domain.model.Booking">
         <id property="id" column="id" javaType="java.util.UUID" />
         <result property="userId" column="user_id" javaType="java.util.UUID"  />
         <result property="totalAmount" column="total_amount" />
@@ -14,7 +14,7 @@
         <result property="expirationTimer" column="expiration_timer" />
         <result property="createdAt" column="created_at" />
 
-        <collection property="items" ofType="sv.com.quickticket.api.booking.BookingItem">
+        <collection property="items" ofType="sv.com.quickticket.api.booking.domain.model.BookingItem">
             <id property="id" column="item_id" javaType="java.util.UUID"  />
             <result property="bookingId" column="b_id" javaType="java.util.UUID"  />
             <result property="reservationId" column="reservation_id" javaType="java.util.UUID"  />

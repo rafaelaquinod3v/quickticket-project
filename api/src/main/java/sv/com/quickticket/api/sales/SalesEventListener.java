@@ -6,9 +6,9 @@ import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import sv.com.quickticket.api.booking.Booking;
-import sv.com.quickticket.api.booking.BookingItem;
-import sv.com.quickticket.api.booking.BookingMapper;
+import sv.com.quickticket.api.booking.domain.model.Booking;
+import sv.com.quickticket.api.booking.domain.model.BookingItem;
+import sv.com.quickticket.api.booking.infrastructure.persistance.mapper.BookingMapper;
 import sv.com.quickticket.api.payment.PaymentConfirmedEvent;
 
 import java.util.UUID;

@@ -4,9 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import sv.com.quickticket.api.booking.Booking;
-import sv.com.quickticket.api.booking.BookingMapper;
-import sv.com.quickticket.api.booking.ReservationMapper;
+import sv.com.quickticket.api.booking.domain.model.Booking;
+import sv.com.quickticket.api.booking.infrastructure.persistance.mapper.BookingMapper;
+import sv.com.quickticket.api.reservation.infrastructure.persistance.mapper.ReservationMapper;
 
 @Service
 @RequiredArgsConstructor

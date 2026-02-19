@@ -3,10 +3,10 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="sv.com.quickticket.api.booking.ReservationMapper">
+<mapper namespace="sv.com.quickticket.api.reservation.infrastructure.persistance.mapper.ReservationMapper">
 
     <!-- Mapeo de la entidad Reservation con soporte para CamelCase -->
-    <resultMap id="ReservationResultMap" type="sv.com.quickticket.api.booking.Reservation">
+    <resultMap id="ReservationResultMap" type="sv.com.quickticket.api.reservation.domain.model.Reservation">
         <id property="id" column="id" javaType="java.util.UUID"  />
         <result property="showTimeId" column="show_time_id" javaType="java.util.UUID"  />
         <result property="seatId" column="seat_id" javaType="java.util.UUID"  />
