@@ -4,9 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import sv.com.quickticket.api.reservation.api.ReservationApi;
+import sv.com.quickticket.api.reservation.api.ReservationRequest;
 import sv.com.quickticket.api.reservation.domain.model.Reservation;
 import sv.com.quickticket.api.reservation.infrastructure.persistance.mapper.ReservationMapper;
-
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -17,13 +17,13 @@ public class ReservationService implements ReservationApi {
     private final ReservationMapper reservationMapper;
 
     @Transactional
-    public UUID lockSeat(UUID showTimeId, UUID seatId, UUID ticketTypeId, UUID userId) {
+    public UUID lockSeat(ReservationRequest reservationRequest) {
         Reservation res = Reservation.builder()
                 .id(UUID.randomUUID())
-                .showTimeId(showTimeId)
-                .seatId(seatId)
-                .ticketTypeId(ticketTypeId)
-                .userId(userId)
+                .showTimeId(reservationRequest.showTimeId())
+                .seatId(reservationRequest.seatId())
+                .ticketTypeId(reservationRequest.ticketTypeId())
+                .userId(reservationRequest.userId())
                 .status("LOCKED")
                 .expiresAt(LocalDateTime.now().plusMinutes(10))
                 .build();
@@ -36,7 +36,7 @@ public class ReservationService implements ReservationApi {
     }
 
     @Override
-    public UUID lockGeneralAdmission(UUID showTimeId, UUID ticketTypeId, UUID userId) {
-        return null;
+    public void confirmReservationsByBookingId(UUID bookingId) {
+        reservationMapper.confirmByBookingId(bookingId);
     }
 }

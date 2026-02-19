@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="sv.com.quickticket.api.sales.OrderMapper">
+<mapper namespace="sv.com.quickticket.api.sales.infrastructure.persistence.mapper.OrderMapper">
 
     <insert id="insertOrder">
         INSERT INTO orders (id, booking_id, user_id, total_amount, status)
@@ -15,7 +15,7 @@
     </insert>
 
 
-    <select id="findTicketsByUserId" resultType="sv.com.quickticket.api.sales.TicketResponse">
+    <select id="findTicketsByUserId" resultType="sv.com.quickticket.api.sales.web.TicketResponse">
         SELECT
         t.id              AS ticketId,
         e.name            AS eventName,

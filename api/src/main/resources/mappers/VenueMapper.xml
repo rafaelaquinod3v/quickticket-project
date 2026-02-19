@@ -2,15 +2,15 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="sv.com.quickticket.api.catalog.VenueMapper">
+<mapper namespace="sv.com.quickticket.api.catalog.infrastructure.persistance.mapper.VenueMapper">
 
-    <resultMap id="VenueWithSeatsMap" type="sv.com.quickticket.api.catalog.Venue">
+    <resultMap id="VenueWithSeatsMap" type="sv.com.quickticket.api.catalog.domain.model.Venue">
         <id property="id" column="v_id" javaType="java.util.UUID" />
         <result property="name" column="v_name" />
         <result property="address" column="v_address" />
         <result property="totalCapacity" column="v_capacity" />
 
-        <collection property="seats" ofType="sv.com.quickticket.api.catalog.Seat">
+        <collection property="seats" ofType="sv.com.quickticket.api.catalog.domain.model.Seat">
             <id property="id" column="s_id" javaType="java.util.UUID" />
             <result property="rowName" column="s_row" />
             <result property="seatNumber" column="s_number" />
@@ -35,7 +35,7 @@
         ORDER BY s.row_name, s.seat_number
     </select>
 
-    <select id="findSeatsWithAvailability" resultType="sv.com.quickticket.api.catalog.SeatAvailability">
+    <select id="findSeatsWithAvailability" resultType="sv.com.quickticket.api.catalog.application.queries.SeatAvailability">
         SELECT
         s.id AS seatId,
         s.row_name AS rowName,

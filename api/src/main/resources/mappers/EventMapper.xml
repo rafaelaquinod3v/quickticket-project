@@ -3,9 +3,9 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="sv.com.quickticket.api.catalog.EventMapper">
+<mapper namespace="sv.com.quickticket.api.catalog.infrastructure.persistance.mapper.EventMapper">
 
-    <resultMap id="FullEventResultMap" type="sv.com.quickticket.api.catalog.Event">
+    <resultMap id="FullEventResultMap" type="sv.com.quickticket.api.catalog.domain.model.Event">
         <id property="id" column="e_id" javaType="java.util.UUID" />
         <result property="name" column="e_name" />
         <result property="description" column="e_description" />
@@ -14,7 +14,7 @@
         <result property="createdAt" column="e_created_at" />
 
         <!-- Mapeo de ShowTimes -->
-        <collection property="showTimes" ofType="sv.com.quickticket.api.catalog.ShowTime">
+        <collection property="showTimes" ofType="sv.com.quickticket.api.catalog.domain.model.ShowTime">
             <id property="id" column="st_id" javaType="java.util.UUID" />
             <result property="venueId" column="st_venue_id" javaType="java.util.UUID" />
             <result property="eventId" column="st_event_id" javaType="java.util.UUID" />
@@ -22,7 +22,7 @@
             <result property="availableTickets" column="st_available_tickets" />
 
             <!-- Mapeo de TicketTypes dentro de cada ShowTime -->
-            <collection property="ticketTypes" ofType="sv.com.quickticket.api.catalog.TicketType">
+            <collection property="ticketTypes" ofType="sv.com.quickticket.api.catalog.domain.model.TicketType">
                 <id property="id" column="tt_id" javaType="java.util.UUID" />
                 <result property="showTimeId" column="tt_show_time_id" javaType="java.util.UUID" />
                 <result property="name" column="tt_name" />
@@ -64,7 +64,7 @@
         AND available_tickets > 0
     </update>
 
-    <select id="findAllActive" resultType="sv.com.quickticket.api.catalog.EventSummary">
+    <select id="findAllActive" resultType="sv.com.quickticket.api.catalog.application.queries.EventSummary">
         SELECT
         id,
         name,

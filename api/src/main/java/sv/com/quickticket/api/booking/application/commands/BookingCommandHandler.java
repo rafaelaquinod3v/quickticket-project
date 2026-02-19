@@ -5,14 +5,11 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import sv.com.quickticket.api.reservation.api.ReservationApi;
-import sv.com.quickticket.api.reservation.domain.model.Reservation;
-import sv.com.quickticket.api.reservation.infrastructure.persistance.mapper.ReservationMapper;
+import sv.com.quickticket.api.reservation.api.ReservationRequest;
 import sv.com.quickticket.api.booking.domain.events.BookingCreatedEvent;
 import sv.com.quickticket.api.booking.domain.model.Booking;
 import sv.com.quickticket.api.booking.domain.model.BookingItem;
 import sv.com.quickticket.api.booking.infrastructure.persistance.mapper.BookingMapper;
-import sv.com.quickticket.api.catalog.EventMapper;
-
 import java.util.List;
 import java.util.UUID;
 import java.time.LocalDateTime;
@@ -22,58 +19,21 @@ import java.time.LocalDateTime;
 public class BookingCommandHandler {
 
     private final BookingMapper bookingMapper;
-   // private final ReservationMapper reservationMapper;
     private final ReservationApi reservationApi;
-    private final EventMapper eventMapper;
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
     public UUID handle(CreateBookingCommand command) {
-/*        Reservation res = null;
-        // 1. Lógica para Asiento Numerado vs General
-        if (command.seatId() != null) {
-            // Caso Numerado: El Mapper SQL protege contra duplicados (WHERE NOT EXISTS)
-            res = Reservation.builder()
-                    .id(UUID.randomUUID())
-                    .showTimeId(command.showTimeId())
-                    .seatId(command.seatId())
-                    .ticketTypeId(command.ticketTypeId())
-                    .userId(command.userId())
-                    .status("LOCKED")
-                    .expiresAt(LocalDateTime.now().plusMinutes(10))
-                    .build();
 
-            int inserted = reservationMapper.insert(res);
-            if (inserted == 0) {
-                throw new IllegalStateException("Asiento no disponible o ya reservado.");
-            }
-        } else {
-            // Caso General: Descontar stock atómicamente en show_times
-            int updated = eventMapper.decreaseAvailableTickets(command.showTimeId());
-            if (updated == 0) {
-                throw new IllegalStateException("No hay cupos disponibles para entrada general.");
-            }
-
-            // Insertar reserva sin asiento
-            res = Reservation.builder()
-                    .id(UUID.randomUUID())
-                    .showTimeId(command.showTimeId())
-                    .ticketTypeId(command.ticketTypeId())
-                    .userId(command.userId())
-                    .status("LOCKED")
-                    .expiresAt(LocalDateTime.now().plusMinutes(10))
-                    .build();
-            reservationMapper.insert(res);
-        }*/
-        UUID reservationId = reservationApi.lockSeat(
-                command.showTimeId(),
-                command.seatId(),
-                command.ticketTypeId(),
-                command.userId()
-        );
+        UUID reservationId = reservationApi.lockSeat(new ReservationRequest(
+            command.userId(),
+            command.showTimeId(),
+            command.ticketTypeId(),
+            command.seatId()
+        ));
         // 2. Crear la cabecera del Booking (Aggregate Root)
         UUID bookingId = UUID.randomUUID();
-       // assert res != null;
+
         BookingItem item = BookingItem.builder()
                 .id(UUID.randomUUID())
                 .bookingId(bookingId)
