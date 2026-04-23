@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CreateBookingCommand, EventDetail, EventSummary, MyTicket, SeatAvailability } from '../models/ticket.model';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TicketService {
-    private apiUrl = 'http://localhost:8080/api/v1';
+    private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
